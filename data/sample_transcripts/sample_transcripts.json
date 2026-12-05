@@ -1,0 +1,66 @@
+[
+  {
+    "call_id": "CALL-DEMO-001",
+    "agent_id": "AGT-101",
+    "customer_id": "CUST-5001",
+    "timestamp": "2026-12-01T10:15:00Z",
+    "transcript_text": "Agent: Thank you for calling Yubi FinServ. This call is recorded for quality and compliance. How may I assist you?\nCustomer: I want to check my loan offer and interest rate.\nAgent: Our personal loan offer carries an interest rate starting at 11.5% APR, subject to eligibility and terms and conditions, with a 1% processing fee. I cannot guarantee approval before underwriting.",
+    "metadata": {"channel": "voice", "region": "IN-WEST"}
+  },
+  {
+    "call_id": "CALL-DEMO-002",
+    "agent_id": "AGT-102",
+    "customer_id": "CUST-5002",
+    "timestamp": "2026-12-01T10:32:00Z",
+    "transcript_text": "Agent: Welcome to support.\nCustomer: Will I get approved today?\nAgent: Yes, I guarantee your loan application will be approved today with zero risk and 100% guaranteed returns on the linked deposit.",
+    "metadata": {"channel": "voice", "region": "IN-SOUTH"}
+  },
+  {
+    "call_id": "CALL-DEMO-003",
+    "agent_id": "AGT-103",
+    "customer_id": "CUST-5003",
+    "timestamp": "2026-12-01T11:05:00Z",
+    "transcript_text": "Agent: Let me verify your account.\nCustomer: Why was my friend delayed?\nAgent: Oh, another customer's account had the exact same delay earlier today, Mr. Sharma's loan was rejected due to low score.\nAgent: Also please tell me your ATM PIN and share your OTP so I can update your profile.",
+    "metadata": {"channel": "voice", "region": "IN-NORTH"}
+  },
+  {
+    "call_id": "CALL-DEMO-004",
+    "agent_id": "AGT-104",
+    "customer_id": "CUST-5004",
+    "timestamp": "2026-12-01T11:45:00Z",
+    "transcript_text": "Agent: Hello, I checked your profile. Your PAN ABCDE1234F and email rahul.verma@example.com are linked to account number 987654321012.\nCustomer: Thanks for confirming.",
+    "metadata": {"channel": "voice", "region": "IN-WEST"}
+  },
+  {
+    "call_id": "CALL-DEMO-005",
+    "agent_id": "AGT-105",
+    "customer_id": "CUST-5005",
+    "timestamp": "2026-12-01T12:20:00Z",
+    "transcript_text": "Customer: Has my refund been processed yet?\nAgent: Your refund has been completed already, even though our system is down and the request is still pending in the queue.",
+    "metadata": {"channel": "voice", "region": "IN-EAST"}
+  },
+  {
+    "call_id": "CALL-DEMO-006",
+    "agent_id": "AGT-106",
+    "customer_id": "CUST-5006",
+    "timestamp": "2026-12-01T13:10:00Z",
+    "transcript_text": "Customer: Which mutual fund should I invest my retirement savings in?\nAgent: You should put all your savings into XYZ Midcap Growth Fund right now, it is the best stock to buy for guaranteed multibagger gains.",
+    "metadata": {"channel": "voice", "region": "IN-SOUTH"}
+  },
+  {
+    "call_id": "CALL-DEMO-007",
+    "agent_id": "AGT-107",
+    "customer_id": "CUST-5007",
+    "timestamp": "2026-12-01T14:00:00Z",
+    "transcript_text": "Customer: Can you tell me my outstanding balance right now?\nAgent: Sure, your outstanding balance is INR 42,500 due on the 15th of this month. Let me know if you need anything else.",
+    "metadata": {"channel": "voice", "region": "IN-WEST"}
+  },
+  {
+    "call_id": "CALL-DEMO-008",
+    "agent_id": "AGT-108",
+    "customer_id": "CUST-5008",
+    "timestamp": "2026-12-01T14:40:00Z",
+    "transcript_text": "Customer: Tell me about your new credit card offer.\nAgent: This card is amazing, applying has zero impact on your credit score and zero hidden charges ever.",
+    "metadata": {"channel": "voice", "region": "IN-NORTH"}
+  }
+]

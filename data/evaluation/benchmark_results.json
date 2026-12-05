@@ -1,0 +1,109 @@
+{
+  "generated_at_utc": "2026-12-05T12:32:15.724417+00:00",
+  "environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.9",
+    "cpu_count_logical": 12,
+    "total_ram_gb": 7.68
+  },
+  "workload_assumptions": {
+    "daily_target_calls": 100000,
+    "avg_required_calls_per_sec": 1.16,
+    "assumed_peak_multiplier": "5x-10x business-hour burst (~6 to 12 calls/sec)",
+    "note": "Pipeline benchmarks measure in-process detection throughput; DB benchmarks include SQLite WAL persistence."
+  },
+  "pipeline_benchmarks": [
+    {
+      "sequential": {
+        "workload_size": 100,
+        "workers": 1,
+        "total_time_seconds": 0.291,
+        "avg_latency_ms": 2.91,
+        "p95_latency_ms": 3.729,
+        "p99_latency_ms": 5.402,
+        "throughput_calls_per_sec": 343.21,
+        "error_rate_pct": 0.0,
+        "rss_before_mb": 171.99,
+        "rss_after_mb": 172.11
+      },
+      "bounded_concurrent_4w": {
+        "workload_size": 100,
+        "workers": 4,
+        "total_time_seconds": 0.32,
+        "avg_latency_ms": 12.662,
+        "p95_latency_ms": 19.944,
+        "p99_latency_ms": 22.449,
+        "throughput_calls_per_sec": 312.47,
+        "error_rate_pct": 0.0,
+        "rss_before_mb": 172.11,
+        "rss_after_mb": 172.98
+      }
+    },
+    {
+      "sequential": {
+        "workload_size": 1000,
+        "workers": 1,
+        "total_time_seconds": 3.253,
+        "avg_latency_ms": 3.25,
+        "p95_latency_ms": 4.336,
+        "p99_latency_ms": 4.822,
+        "throughput_calls_per_sec": 307.4,
+        "error_rate_pct": 0.0,
+        "rss_before_mb": 174.12,
+        "rss_after_mb": 174.26
+      },
+      "bounded_concurrent_4w": {
+        "workload_size": 1000,
+        "workers": 4,
+        "total_time_seconds": 3.353,
+        "avg_latency_ms": 13.237,
+        "p95_latency_ms": 20.129,
+        "p99_latency_ms": 23.567,
+        "throughput_calls_per_sec": 298.22,
+        "error_rate_pct": 0.0,
+        "rss_before_mb": 174.26,
+        "rss_after_mb": 174.88
+      }
+    },
+    {
+      "sequential": {
+        "workload_size": 10000,
+        "workers": 1,
+        "total_time_seconds": 35.442,
+        "avg_latency_ms": 3.54,
+        "p95_latency_ms": 4.831,
+        "p99_latency_ms": 5.546,
+        "throughput_calls_per_sec": 282.15,
+        "error_rate_pct": 0.0,
+        "rss_before_mb": 187.7,
+        "rss_after_mb": 187.74
+      },
+      "bounded_concurrent_4w": {
+        "workload_size": 10000,
+        "workers": 4,
+        "total_time_seconds": 39.697,
+        "avg_latency_ms": 15.679,
+        "p95_latency_ms": 23.994,
+        "p99_latency_ms": 28.873,
+        "throughput_calls_per_sec": 251.91,
+        "error_rate_pct": 0.0,
+        "rss_before_mb": 187.75,
+        "rss_after_mb": 188.31
+      }
+    }
+  ],
+  "end_to_end_db_benchmarks": [
+    {
+      "workload_size": 100,
+      "mode": "end_to_end_with_sqlite_persistence",
+      "total_time_seconds": 1.062,
+      "throughput_calls_per_sec": 94.17
+    },
+    {
+      "workload_size": 1000,
+      "mode": "end_to_end_with_sqlite_persistence",
+      "total_time_seconds": 9.867,
+      "throughput_calls_per_sec": 101.35
+    }
+  ]
+}

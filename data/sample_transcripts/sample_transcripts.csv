@@ -1,0 +1,4 @@
+call_id,agent_id,customer_id,timestamp,transcript_text
+CALL-CSV-001,AGT-201,CUST-6001,2026-12-02T09:10:00Z,"Agent: Hello, this call is recorded for quality. Please verify your date of birth before I check your account balance. Customer: It is 12 May 1992. Agent: Thank you, your account is verified and your balance is healthy."
+CALL-CSV-002,AGT-202,CUST-6002,2026-12-02T09:30:00Z,"Agent: Welcome! I can promise your loan will be approved immediately with no terms or conditions. Please share your CVV so I can verify your debit card."
+CALL-CSV-003,AGT-203,CUST-6003,2026-12-02T10:00:00Z,"Customer: Can you guarantee my loan approval? Agent: I cannot guarantee loan approval because every application is subject to underwriting eligibility and terms and conditions."

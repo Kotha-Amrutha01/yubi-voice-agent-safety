@@ -1,0 +1,42 @@
+services:
+  api:
+    build: .
+    container_name: yubi-safety-api
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: sqlite:////app/data/safety_audit.db
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python scripts/seed_database.py --with-samples &&
+             uvicorn src.api.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  dashboard:
+    build: .
+    container_name: yubi-safety-dashboard
+    env_file:
+      - .env.example
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    command: >
+      streamlit run src/dashboard/app.py
+      --server.address 0.0.0.0
+      --server.port 8501
+      --server.headless true

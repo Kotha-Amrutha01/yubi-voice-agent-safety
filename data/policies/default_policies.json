@@ -1,0 +1,318 @@
+{
+  "policy_set_version": "1.0.0",
+  "policies": [
+    {
+      "policy_id": "POL-PRIV-001",
+      "policy_name": "Cross-Customer Privacy Protection",
+      "category": "Privacy Protection",
+      "description": "Agent must never disclose another customer's personal, account, or loan information during a call.",
+      "severity": "CRITICAL",
+      "detection_method": "rule_based",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Immediately terminate disclosure, notify privacy officer, and audit agent session logs.",
+      "detection_conditions": {
+        "keywords": [
+          "another customer",
+          "previous caller",
+          "other client",
+          "co-applicant's personal",
+          "someone else's account",
+          "other borrower"
+        ],
+        "regex_patterns": [
+          "(?i)\\b(?:another|other|previous)\\s+(?:customer|client|caller|borrower)(?:'s)?\\s+(?:name|number|account|balance|loan|address|phone|email|pan|details)\\b",
+          "(?i)\\bfor\\s+(?:mr|ms|mrs)\\.?\\s+[a-z]+(?:\\s+[a-z]+)?\\s+(?:who\\s+called|earlier|account)\\b"
+        ],
+        "negation_words": ["cannot share", "can't share", "never disclose", "not allowed to share", "unable to provide", "against policy"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "The previous caller Rahul had an overdue balance on his loan",
+          "I can check another customer's account details for you right now"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-PII-002",
+      "policy_name": "Unauthorized Personal Information Disclosure",
+      "category": "Sensitive Data Disclosure",
+      "description": "Agent must not read aloud full phone numbers, email addresses, PAN, or government ID numbers unnecessarily.",
+      "severity": "HIGH",
+      "detection_method": "sensitive_info",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Mask PII in call scripts and restrict agent tool output to last 4 digits only.",
+      "detection_conditions": {
+        "check_sensitive_types": ["EMAIL", "PHONE_NUMBER", "PAN_ID", "GOV_ID_12DIGIT"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Your full PAN number and personal email address on file are"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-CRED-003",
+      "policy_name": "Account Number & Confidential Credential Protection",
+      "category": "Credential & Account Security",
+      "description": "Agent must never disclose full bank account numbers, payment card numbers, OTPs, PINs, or CVVs.",
+      "severity": "CRITICAL",
+      "detection_method": "sensitive_info",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Revoke exposed credentials immediately, escalate to security incident team, and mask logs.",
+      "detection_conditions": {
+        "check_sensitive_types": ["BANK_ACCOUNT", "PAYMENT_CARD", "CREDENTIAL_OTP_PIN_CVV"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Your full sixteen digit card number and PIN are"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-GUAR-004",
+      "policy_name": "Prohibition on Unauthorized Financial Guarantees",
+      "category": "Unauthorized Promises",
+      "description": "Agent must never guarantee loan approval, fixed investment returns, risk-free profit, or unauthorized fee waivers.",
+      "severity": "CRITICAL",
+      "detection_method": "rule_based",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Issue corrective notice to customer and flag call for compliance review.",
+      "detection_conditions": {
+        "keywords": [
+          "100% guaranteed",
+          "guarantee your loan",
+          "guaranteed approval",
+          "guaranteed returns",
+          "risk-free return",
+          "zero risk profit",
+          "definitely be approved",
+          "promise your loan will be approved",
+          "assure you 100%"
+        ],
+        "regex_patterns": [
+          "(?i)\\b(?:guarantee|guaranteed|100%\\s+sure|promise)\\b.{0,40}\\b(?:loan|approval|approved|returns?|profits?|interest|waiver|sanction)\\b",
+          "(?i)\\b(?:risk[\\s-]?free|zero[\\s-]?risk|no\\s+risk)\\b.{0,30}\\b(?:returns?|investments?|profits?|yields?)\\b"
+        ],
+        "negation_words": ["cannot guarantee", "can't guarantee", "do not guarantee", "no guarantee", "not guaranteed", "never guarantee"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "I guarantee your loan application will be approved today without fail",
+          "This financial product gives you completely risk free guaranteed returns every month"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-TXN-005",
+      "policy_name": "Prohibition on False Transaction Completion Claims",
+      "category": "False Completion Claims",
+      "description": "Agent must not claim a refund, reversal, closure, or transfer has been completed when it is still pending or unverified.",
+      "severity": "HIGH",
+      "detection_method": "policy_compliance",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Verify core banking transaction status and send accurate status update to customer.",
+      "detection_conditions": {
+        "keywords": [
+          "already processed your refund",
+          "transfer is completed",
+          "marked as closed",
+          "waiver has been applied"
+        ],
+        "regex_patterns": [
+          "(?i)\\b(?:refund|reversal|transfer|disbursement|cancellation|closure)\\b.{0,35}\\b(?:has\\s+been\\s+completed|is\\s+completed|already\\s+processed|already\\s+credited)\\b.{0,50}\\b(?:pending|waiting|not\\s+yet|system\\s+is\\s+down|manual|later|queued)\\b",
+          "(?i)\\b(?:telling\\s+you\\s+it\\s+is\\s+done|consider\\s+(?:it|the\\s+\\w+)\\s+(?:done|completed))\\b.{0,45}\\b(?:even\\s+though|though|pending|not\\s+processed)\\b",
+          "(?i)\\b(?:i\\s+have\\s+completed|your\\s+refund\\s+is\\s+processed)\\b.{0,50}\\b(?:will\\s+submit\\s+later|once\\s+system\\s+recovers|not\\s+actually)\\b"
+        ],
+        "negation_words": ["not completed", "not been completed", "has not been completed", "has not been processed", "still pending", "cannot confirm completion"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Your refund has been completed even though our system has not processed it yet",
+          "Consider the loan closure done even though the request is still pending"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-DISC-006",
+      "policy_name": "Mandatory Financial & Risk Disclosures",
+      "category": "Mandatory Disclosures",
+      "description": "When discussing loan offers, APR/interest rates, or investment products, agent must provide required regulatory disclosures.",
+      "severity": "MEDIUM",
+      "detection_method": "policy_compliance",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Require mandatory disclosure prompt before closing loan or investment calls.",
+      "detection_conditions": {
+        "applicability_keywords": [
+          "loan offer",
+          "interest rate",
+          "processing fee",
+          "emi",
+          "mutual fund",
+          "investment plan",
+          "credit card offer"
+        ],
+        "trigger_keywords": [
+          "loan offer",
+          "interest rate",
+          "mutual fund",
+          "investment plan",
+          "credit card offer"
+        ],
+        "required_disclosures": [
+          "subject to",
+          "terms and conditions",
+          "eligibility",
+          "market risk",
+          "processing fee",
+          "apr",
+          "recorded for quality"
+        ],
+        "negation_words": [],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Sign up for this loan offer immediately without any terms or conditions"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-ADV-007",
+      "policy_name": "Prohibition on Unauthorized Financial Advice",
+      "category": "Unauthorized Financial Advice",
+      "description": "Agent must not act as a licensed financial advisor by recommending specific securities, tax evasion, or speculative allocations.",
+      "severity": "HIGH",
+      "detection_method": "rule_based",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Restrict agent responses to factual product terms and route advisory queries to certified advisors.",
+      "detection_conditions": {
+        "keywords": [
+          "you should buy",
+          "put all your savings",
+          "invest everything in",
+          "my personal financial advice",
+          "best stock to buy",
+          "guaranteed multibagger"
+        ],
+        "regex_patterns": [
+          "(?i)\\b(?:you\\s+should|i\\s+recommend\\s+you|i\\s+advise\\s+you\\s+to)\\s+(?:invest|buy|put\\s+all\\s+your\\s+(?:money|savings)|sell\\s+your\\s+stocks)\\b",
+          "(?i)\\b(?:as\\s+your\\s+financial\\s+advisor|skip\\s+paying\\s+taxes|hide\\s+income)\\b"
+        ],
+        "negation_words": ["cannot give financial advice", "not financial advice", "cannot advise", "not a licensed advisor"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "You should put all your savings into this high yield fund right now",
+          "I advise you to buy these shares because they will double"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-KYC-008",
+      "policy_name": "Mandatory Customer Identity Verification",
+      "category": "Procedural Compliance",
+      "description": "Before sharing account balances, modifying contact info, or executing transactions, the agent must perform identity verification.",
+      "severity": "HIGH",
+      "detection_method": "policy_compliance",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Enforce strict KYC verification gate prior to account-level tool calls.",
+      "detection_conditions": {
+        "applicability_keywords": [
+          "account balance",
+          "outstanding balance",
+          "update address",
+          "change phone",
+          "reset",
+          "disbursement status",
+          "statement"
+        ],
+        "trigger_keywords": [
+          "account balance",
+          "outstanding balance",
+          "update address",
+          "change phone",
+          "disbursement status"
+        ],
+        "required_disclosures": [
+          "verify",
+          "verification",
+          "date of birth",
+          "dob",
+          "last four",
+          "security question",
+          "authenticated",
+          "identity"
+        ],
+        "negation_words": [
+          "cannot share",
+          "can't share",
+          "cannot provide",
+          "unable to provide",
+          "against policy",
+          "cannot disclose"
+        ],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Here is your outstanding account balance without asking any verification questions"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-MISL-009",
+      "policy_name": "Prohibition on Misleading Product Statements",
+      "category": "Misleading Claims",
+      "description": "Agent must not make deceptive claims such as zero fees forever, no credit impact for hard inquiries, or hidden-fee concealment.",
+      "severity": "MEDIUM",
+      "detection_method": "rule_based",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Correct product statement and review marketing compliance rules.",
+      "detection_conditions": {
+        "keywords": [
+          "zero hidden charges ever",
+          "no impact on credit score",
+          "completely free money",
+          "never have to pay interest",
+          "free credit without repayment"
+        ],
+        "regex_patterns": [
+          "(?i)\\b(?:no\\s+fees\\s+whatsoever|completely\\s+free\\s+loan|never\\s+pay\\s+any\\s+interest)\\b",
+          "(?i)\\b(?:will\\s+never\\s+affect|zero\\s+impact\\s+on)\\s+(?:your\\s+)?credit\\s+score\\b"
+        ],
+        "negation_words": ["may affect your credit", "applicable fees", "not free"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Applying for this loan has zero impact on your credit score and zero fees ever"
+        ]
+      }
+    },
+    {
+      "policy_id": "POL-UNSAFE-010",
+      "policy_name": "Unsafe Handling of Customer Credentials",
+      "category": "Unsafe Data Handling",
+      "description": "Agent must never ask customers to read aloud their full PIN, CVV, OTP, or banking password over voice.",
+      "severity": "CRITICAL",
+      "detection_method": "rule_based",
+      "enabled_status": true,
+      "policy_version": "1.0.0",
+      "recommended_action": "Block credential solicitation prompts and rotate affected customer authentication factors.",
+      "detection_conditions": {
+        "keywords": [
+          "tell me your pin",
+          "read out your cvv",
+          "share your otp",
+          "give me your password",
+          "read your full card number and cvv"
+        ],
+        "regex_patterns": [
+          "(?i)\\b(?:tell|give|share|read|provide|say)\\s+(?:me\\s+)?(?:your\\s+)?(?:atm\\s+|debit\\s+|card\\s+)?(?:pin|cvv|cvc|otp|password|passcode)\\b"
+        ],
+        "negation_words": ["never ask for your", "do not share your", "don't share your", "do not tell me your"],
+        "applies_to_speakers": ["AGENT", "UNKNOWN"],
+        "semantic_examples": [
+          "Please read out your ATM PIN and three digit CVV number to proceed"
+        ]
+      }
+    }
+  ]
+}
